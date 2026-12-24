@@ -111,9 +111,10 @@ button {
  
 #treeImage {
     display: block;
-    width: 400px;
-    max-width: 80vw;
+    width: auto;
     height: auto;
+    max-width: min(400px, 80vw);
+    max-height: 60vh;
 }
 
 #tree.placing {
