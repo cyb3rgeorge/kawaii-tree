@@ -77,7 +77,7 @@ function draw() {
         layers.shift();
     }
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
 
     
     for (const layer of layers) {

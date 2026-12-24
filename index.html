@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Kawaii Tree</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div class="controls">
+            <div id="messageSelection">
+                <h1>send your messages!</h1>
+                <!-- <p id="count">messages: 0</p> -->
+
+                <button id="hangButton">hang your bestagon! UwU</button>
+                <button id="cancelButton" class="outline" style="font-weight: normal;" hidden>cancel QwQ</button>
+            </div>
+
+            <div id="audioSelection">
+                <audio id="audio" src="kav.wav" controls loop></audio><br>
+                <input type="file" id="file" accept="audio/*">
+            </div>
+        </div>
+
+        <div class="stage">
+            <div class="kav">
+                <canvas id="canvas"></canvas>
+            </div>
+
+            <div class="tree">
+                <p id="hint" hidden>choose a spot!</p>
+                <div id="tree">
+                    <img id="treeImage" src="media/tree.png" alt="The bestagonal messaging tree.">
+                </div>
+
+                <dialog id="writeBox">
+                    <form id="form">
+                        <h2>send George a message!</h2>
+                    
+                        <div class="field" id="picker">
+                            <p>pick an ornament<br>Webb, Starship, or Saturn?</p>
+                            <div>
+                                <label><input type="radio" name="gift" value="webb.png" checked><img src="media/webb.png" alt="James Webb Space Telescope"></label>
+                                <label><input type="radio" name="gift" value="starship.png"><img src="media/starship.png" alt="Starship heat shield tiles"></label>
+                                <label><input type="radio" name="gift" value="saturn.png"><img src="media/saturn.png" alt="Saturn's hexagon"></label>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="nameInput">your name</label>
+                            <input id="nameInput" type="text" maxlength="30" placeholder="name" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="messageInput">your message</label>
+                            <textarea id="messageInput" maxlength="200" rows="4" placeholder="message" required></textarea>
+                        </div>
+
+                        <p class="note">btw everyone who visits this page can read your message UwO</p>
+
+                        <button type="button" id="formCancel" class="outline" style="font-weight: normal;">cancel</button>
+                        <button type="submit">hang your bestagon :D</button>
+                    </form>
+                </dialog>
+            </div>
+        </div>
+
+        <!-- <p class="footer">
+            made by George on day 7 of Hack Club Advent!<br>
+            <a href="https://github.com/cyb3rgeorge/message-tree">GitHub</a><br>
+            <a href="https://hackatime.hackclub.com/@cyb3rgeorge/project/advent-message-tree">Hackatime</a>
+        </p> -->
+
+        <dialog id="readBox">
+            <img id="readGift" alt="" width="80">
+            <p id="readMessage"></p>
+            <p id="readName" class="note"></p>
+            <button id="closeButton" class="outline" style="font-weight: normal;">close</button>
+        </dialog>
+
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+        <script src="tree.js"></script>
+        <script src="kav.js"></script>
+    </body>
+</html>
