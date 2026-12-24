@@ -4,7 +4,6 @@ const audio = document.getElementById("audio"); // play audio through here
 const canvas = document.getElementById("canvas"); // visualize here
 const ctx = canvas.getContext("2d"); // allows drawing on canvas
 
-
 let audioCtx;
 let analyzer;
 let data;
@@ -17,14 +16,6 @@ let colorIndex = 0;
 const speed = 0.10;
 const interval = 40;
 
-
-audio.addEventListener("play", () => {
-    title.style.display = "none";
-});
-
-audio.addEventListener("pause", () => {
-    title.style.display = "";
-});
 
 file.onchange = () => {
     if (!file.files.length) return;
@@ -59,6 +50,10 @@ function draw() {
 
     const now = performance.now();
 
+    const tree = document.getElementById("tree");
+    const scale = 1 + ((data[0] + data[20] + data[40] + data[60] + data[80] + data[100] + data[120]) / (255 * 7));
+
+    tree.style.transform = `scaleX(${scale})`;
 
     if (!audio.paused && now - lastLayerTime >= interval) {
         layers.push({

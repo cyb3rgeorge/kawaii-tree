@@ -13,14 +13,13 @@
         <div class="controls">
             <div id="messageSelection">
                 <h1>send your messages!</h1>
-                <!-- <p id="count">messages: 0</p> -->
 
                 <button id="hangButton">hang your bestagon! UwU</button>
                 <button id="cancelButton" class="outline" style="font-weight: normal;" hidden>cancel QwQ</button>
             </div>
 
             <div id="audioSelection">
-                <audio id="audio" src="kav.wav" controls loop></audio><br>
+                <audio id="audio" src="media/kav.wav" controls loop></audio><br>
                 <input type="file" id="file" accept="audio/*">
             </div>
         </div>
@@ -31,7 +30,6 @@
             </div>
 
             <div class="tree">
-                <p id="hint" hidden>choose a spot!</p>
                 <div id="tree">
                     <img id="treeImage" src="media/tree.png" alt="The bestagonal messaging tree.">
                 </div>
@@ -68,12 +66,6 @@
             </div>
         </div>
 
-        <!-- <p class="footer">
-            made by George on day 7 of Hack Club Advent!<br>
-            <a href="https://github.com/cyb3rgeorge/message-tree">GitHub</a><br>
-            <a href="https://hackatime.hackclub.com/@cyb3rgeorge/project/advent-message-tree">Hackatime</a>
-        </p> -->
-
         <dialog id="readBox">
             <img id="readGift" alt="" width="80">
             <p id="readMessage"></p>
@@ -83,7 +75,7 @@
 
         <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
         <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-        <script src="tree.js"></script>
         <script src="kav.js"></script>
+        <script src="tree.js"></script>
     </body>
 </html>

@@ -13,8 +13,6 @@ const notebook = firebase.database().ref("gifts");
 
 
 const tree = document.getElementById("tree");
-const count = document.getElementById("count");
-const hint = document.getElementById("hint");
 const hangButton = document.getElementById("hangButton");
 const cancelButton = document.getElementById("cancelButton");
  
@@ -52,9 +50,6 @@ function showGift(gift) {
     });
  
     tree.appendChild(image);
- 
-    giftCount = giftCount + 1;
-    count.textContent = "messages: " + giftCount;
 }
 
 
@@ -66,7 +61,6 @@ notebook.on("child_added", function (snapshot) {
 hangButton.addEventListener("click", function () {
     placing = true;
     tree.classList.add("placing");
-    hint.hidden = false;
     hangButton.hidden = true;
     cancelButton.hidden = false;
 });
@@ -74,7 +68,6 @@ hangButton.addEventListener("click", function () {
 function stopPlacing() {
     placing = false;
     tree.classList.remove("placing");
-    hint.hidden = true;
     hangButton.hidden = false;
     cancelButton.hidden = true;
 }
